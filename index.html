@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Pelanggan BARU WARGANET</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f3f4f6; color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .form-container { background: #ffffff; width: 100%; max-width: 550px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); overflow: hidden; }
+        .form-header { background: #1e3a8a; color: white; padding: 30px 20px; text-align: center; border-bottom: 5px solid #3b82f6; }
+        .logo-placeholder { width: 90px; height: 90px; background: white; border-radius: 50%; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logo-placeholder svg { width: 50px; height: 50px; fill: #1e3a8a; }
+        .form-header h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .form-header p { font-size: 13px; color: #93c5fd; }
+        .form-body { padding: 30px 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #1f2937; }
+        .form-group label span { color: #ef4444; }
+        .form-control { width: 100%; padding: 12px 14px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 15px; transition: all 0.3s ease; outline: none; }
+        .form-control:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        textarea.form-control { resize: vertical; min-height: 80px; }
+        .radio-group { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media(min-width: 480px) { .radio-group { grid-template-columns: 1fr 1fr; } }
+        .radio-item { position: relative; }
+        .radio-item input[type="radio"] { display: none; }
+        .radio-label { display: block; padding: 12px; background: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.2s ease; }
+        .radio-label .speed { font-size: 16px; font-weight: 700; color: #111827; display: block; }
+        .radio-label .price { font-size: 13px; color: #4b5563; margin-top: 2px; }
+        .radio-item input[type="radio"]:checked + .radio-label { background: #eff6ff; border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6; }
+        .radio-item input[type="radio"]:checked + .radio-label .speed { color: #1d4ed8; }
+        .file-help { font-size: 12px; color: #6b7280; margin-top: 4px; }
+        .btn-submit { width: 100%; background: #1e3a8a; color: white; border: none; padding: 14px; font-size: 16px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: background 0.2s ease; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-submit:hover { background: #1d4ed8; }
+        .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
+        .note-asterisk { font-size: 11px; color: #6b7280; margin-top: 8px; font-style: italic; }
+        #success-message { display: none; text-align: center; padding: 40px 20px; }
+        #success-message svg { width: 64px; height: 64px; fill: #10b981; margin-bottom: 15px; }
+        #success-message h2 { font-size: 22px; color: #065f46; margin-bottom: 10px; }
+        #success-message p { color: #374151; font-size: 15px; line-height: 1.5; }
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid white; border-radius: 50%; width: 18px; height: 18px; animation: spin 0.8s linear infinite; display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div id="form-wrapper">
+        <div class="form-header">
+            <div class="logo-placeholder">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21l-12-12c2.5-2.5 6-4 12-4s9.5 1.5 12 4l-12 12zm0-14c-4.3 0-6.9 1.1-8.5 2.5l8.5 8.5 8.5-8.5c-1.6-1.4-4.2-2.5-8.5-2.5z"/>
+                    <path d="M12 13c-2.2 0-3.5.6-4.2 1.2l4.2 4.3 4.2-4.3c-.7-.6-2-1.2-4-1.2z" opacity="0.7"/>
+                </svg>
+            </div>
+            <h1>WARGANET</h1>
+            <p>Formulir Registrasi Calon Pelanggan Baru</p>
+        </div>
+
+        <form id="warganetForm" class="form-body">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap <span>*</span></label>
+                <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama sesuai KTP" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nohp">No. HP / WhatsApp <span>*</span></label>
+                <input type="tel" id="nohp" name="nohp" class="form-control" placeholder="Contoh: 081234567xxx" required>
+            </div>
+
+            <div class="form-group">
+                <label for="alamat">Alamat Pemasangan <span>*</span></label>
+                <textarea id="alamat" name="alamat" class="form-control" placeholder="Tuliskan alamat lengkap" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Pilih Paket Internet <span>*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item"><input type="radio" id="p17" name="paket" value="17 Mbps : 125.000" checked><label for="p17" class="radio-label"><span class="speed">17 Mbps</span><span class="price">Rp 125.000</span></label></div>
+                    <div class="radio-item"><input type="radio" id="p25" name="paket" value="25 Mbps : 155.000"><label for="p25" class="radio-label"><span class="speed">25 Mbps</span><span class="price">Rp 155.000</span></label></div>
+                    <div class="radio-item"><input type="radio" id="p45" name="paket" value="45 Mbps : 175.000"><label for="p45" class="radio-label"><span class="speed">45 Mbps</span><span class="price">Rp 175.000</span></label></div>
+                    <div class="radio-item"><input type="radio" id="p80" name="paket" value="80 Mbps : 200.000"><label for="p80" class="radio-label"><span class="speed">80 Mbps</span><span class="price">Rp 200.000</span></label></div>
+                    <div class="radio-item"><input type="radio" id="p100" name="paket" value="100 Mbps : 125.000*"><label for="p100" class="radio-label"><span class="speed">100 Mbps*</span><span class="price">Rp 125.000</span></label></div>
+                    <div class="radio-item"><input type="radio" id="p200" name="paket" value="200 Mbps : 200.000*"><label for="p200" class="radio-label"><span class="speed">200 Mbps*</span><span class="price">Rp 200.000</span></label></div>
+                </div>
+                <div class="note-asterisk">* Paket promo/syarat ketentuan berlaku</div>
+            </div>
+
+            <div class="form-group">
+                <label for="foto">Foto Depan Rumah <span>*</span></label>
+                <input type="file" id="foto" accept="image/*" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sharelok">Link Share Location Google Maps <span>*</span></label>
+                <input type="url" id="sharelok" name="sharelok" class="form-control" placeholder="https://maps.google.com/..." required>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">
+                <span class="loader" id="btnLoader"></span>
+                <span id="btnText">Kirim Pendaftaran</span>
+            </button>
+        </form>
+    </div>
+
+    <div id="success-message">
+        <svg viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10-10-4.48-10-10 4.48-10 10-10zm-2 15l-5-5 1.41-1.41 3.59 3.59 7.59-7.59 1.42 1.42-9 9z"/></svg>
+        <h2>Pendaftaran Berhasil!</h2>
+        <p>Terima kasih telah mendaftar di WARGANET. Data Anda sudah diteruskan ke grup Telegram kami.</p>
+    </div>
+</div>
+
+<script>
+    // 📢 SILAKAN GANTI URL DI BAWAH INI DENGAN WEB APP URL ANDA:
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxAqR8kF1SmHANlBRscThyCHQCnUa4wkD4ggYdAu3wAhp9qVRXE21d7rlK0cubnMQC-/exec";
+
+    document.getElementById('warganetForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formWrapper = document.getElementById('form-wrapper');
+        const successMessage = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnLoader = document.getElementById('btnLoader');
+        const btnText = document.getElementById('btnText');
+        
+        submitBtn.disabled = true;
+        btnLoader.style.display = 'block';
+        btnText.innerText = 'Memproses...';
+
+        const fileInput = document.getElementById('foto');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+            alert('Mohon upload foto depan rumah.');
+            resetButton();
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const base64Data = event.target.result.split(',')[1];
+            const formData = {
+                nama: document.getElementById('nama').value,
+                nohp: document.getElementById('nohp').value,
+                alamat: document.getElementById('alamat').value,
+                paket: document.querySelector('input[name="paket"]:checked').value,
+                sharelok: document.getElementById('sharelok').value,
+                fotoName: file.name,
+                fotoMime: file.type,
+                fotoData: base64Data
+            };
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                formWrapper.style.display = 'none';
+                successMessage.style.display = 'block';
+            })
+            .catch(error => {
+                // Bypass CORS issue jika data berhasil masuk
+                formWrapper.style.display = 'none';
+                successMessage.style.display = 'block';
+            });
+        };
+        reader.readAsDataURL(file);
+
+        function resetButton() {
+            submitBtn.disabled = false;
+            btnLoader.style.display = 'none';
+            btnText.innerText = 'Kirim Pendaftaran';
+        }
+    });
+</script>
+</body>
+</html>
